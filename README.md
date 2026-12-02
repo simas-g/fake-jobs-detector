@@ -1,14 +1,22 @@
 # Fake Jobs Detector
 
-Information Diamond project, dataset 10 (Fake Jobs), Group 43.
+A Streamlit app that helps a job board's trust and safety team spot scam postings, using our own k-nearest-neighbours classifier.
 
-A Streamlit app for a job board's trust and safety team:
+This is a group university project: Information Diamond module, University of Twente, group 43, dataset 10 (Fake Jobs).
+
+![A posting checked by the app and marked as a likely scam](docs/screenshot.png)
+
+## Features
 
 - **Check a posting**: enter a new posting and get a verdict (scam or legitimate) from a
   3-nearest-neighbour model, with the 3 most similar reviewed postings next to it.
 - **Backlog insights**: SQL queries (run with pandasql) on the 400 reviewed postings,
   plus filters to explore them.
 - **Model performance**: test results and how the model was chosen.
+
+## Tech stack
+
+Python, Streamlit, pandas, NumPy, PostgreSQL, pandasql. scikit-learn is used for cross-validation and to check our own KNN.
 
 ## Files
 
@@ -32,4 +40,5 @@ python evaluate.py             # evaluates and saves model/knn.pkl
 streamlit run app.py
 ```
 
+Set `DATABASE_URL` to use a different PostgreSQL database.
 Without PostgreSQL the app reads the CSV directly, so it also runs on Streamlit Cloud.
